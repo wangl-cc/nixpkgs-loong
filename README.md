@@ -16,16 +16,16 @@ nix run github:wangl-cc/nixpkgs-loong#rgbctl -- --help
 Add the collection to your flake inputs.
 
 ```nix
-inputs.personal-pkgs.url = "github:wangl-cc/nixpkgs-loong";
-inputs.personal-pkgs.inputs.nixpkgs.follows = "nixpkgs";
+inputs.loong-pkgs.url = "github:wangl-cc/nixpkgs-loong";
+inputs.loong-pkgs.inputs.nixpkgs.follows = "nixpkgs";
 ```
 
-With `personal-pkgs` in scope from your flake outputs, add this NixOS module.
+With `loong-pkgs` in scope from your flake outputs, add this NixOS module.
 
 ```nix
 { pkgs, ... }:
 {
-  nixpkgs.overlays = [ personal-pkgs.overlays.default ];
+  nixpkgs.overlays = [ loong-pkgs.overlays.default ];
   environment.systemPackages = [ pkgs.rgbctl ];
 }
 ```
@@ -36,7 +36,7 @@ Import the module from the same flake input to use the packaged systemd service.
 
 ```nix
 {
-  imports = [ personal-pkgs.nixosModules.rgbctl ];
+  imports = [ loong-pkgs.nixosModules.rgbctl ];
   services.rgbctl.dram.bootState = "off";
 }
 ```
