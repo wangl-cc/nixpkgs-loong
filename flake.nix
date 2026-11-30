@@ -13,5 +13,6 @@
     {
       packages.x86_64-linux = packagesFor nixpkgs.legacyPackages.x86_64-linux;
       overlays.default = final: _: packagesFor final;
+      nixosModules.rgbctl = import ./pkgs/rgbctl/module.nix;
     };
 }

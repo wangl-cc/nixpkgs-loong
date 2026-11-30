@@ -29,3 +29,17 @@ With `personal-pkgs` in scope from your flake outputs, add this NixOS module.
   environment.systemPackages = [ pkgs.rgbctl ];
 }
 ```
+
+## Set DRAM lighting at boot
+
+Import the module from the same flake input to use the packaged systemd service.
+
+```nix
+{
+  imports = [ personal-pkgs.nixosModules.rgbctl ];
+  services.rgbctl.dram.bootState = "off";
+}
+```
+
+Choose `"off"` or `"rainbow"` to apply that state at boot on supported hardware.
+The default (`null`) leaves the lights untouched.
