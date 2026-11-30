@@ -1,4 +1,4 @@
-# Personal Nix packages
+# nixpkgs-loong
 
 Nix packages for tools and forks maintained by wangl-cc.
 
@@ -8,7 +8,7 @@ Nix packages for tools and forks maintained by wangl-cc.
 On `x86_64-linux`, this command prints help without accessing the hardware.
 
 ```sh
-nix run github:wangl-cc/pkgs#rgbctl -- --help
+nix run github:wangl-cc/nixpkgs-loong#rgbctl -- --help
 ```
 
 ## Use the overlay
@@ -16,7 +16,7 @@ nix run github:wangl-cc/pkgs#rgbctl -- --help
 Add the collection to your flake inputs.
 
 ```nix
-inputs.personal-pkgs.url = "github:wangl-cc/pkgs";
+inputs.personal-pkgs.url = "github:wangl-cc/nixpkgs-loong";
 inputs.personal-pkgs.inputs.nixpkgs.follows = "nixpkgs";
 ```
 
