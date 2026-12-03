@@ -36,7 +36,9 @@ let
     manifest:
     lib.mapAttrs (_: size: {
       gguf = lib.foldl' (variants: source: variants // ggufFiles source) { } size.gguf;
-      safetensors = lib.mapAttrs (_: checkpoint) size.safetensors;
+      safetensors = checkpoint size.safetensors.original // {
+        fp8 = checkpoint size.safetensors.fp8;
+      };
     }) (builtins.fromJSON (builtins.readFile manifest));
 in
 {

@@ -46,13 +46,14 @@ The default (`null`) leaves the lights untouched.
 
 ## Model weights
 
-The `models` output provides Tencent Hy-MT2 and Hy-MT3 for Linux (x86_64 and aarch64) and Apple silicon Macs. Select a family, size, format and variant. A GGUF output is one file. A Safetensors output is a model directory with its weights, configuration and tokenizer.
+The `models` output provides Tencent Hy-MT2 and Hy-MT3 for Linux (x86_64 and aarch64) and Apple silicon Macs. Select a family, size and format. A GGUF output is one file. A Safetensors output is a model directory with its weights, configuration and tokenizer.
 
 ```sh
 nix build '.#models.aarch64-darwin.hyMt2."1.8b".gguf.q8_0'
+nix build '.#models.x86_64-linux.hyMt3."7b".safetensors'
 nix build '.#models.x86_64-linux.hyMt3."7b".safetensors.fp8'
 ```
 
-The overlay exposes the same families as `pkgs.hyMt2` and `pkgs.hyMt3`. Use `safetensors.original` for the original checkpoint. List available GGUF variants for a size with `nix eval --json '.#models.aarch64-darwin.hyMt3."7b".gguf' --apply builtins.attrNames`.
+The overlay exposes the same families as `pkgs.hyMt2` and `pkgs.hyMt3`. Use `safetensors` for the checkpoint as published and `safetensors.fp8` for its FP8 variant. List available GGUF variants for a size with `nix eval --json '.#models.aarch64-darwin.hyMt3."7b".gguf' --apply builtins.attrNames`.
 
 Each family has a pinned manifest in `models/`. Refresh one with `python3 models/update.py hy-mt3` and review its revision and hash changes.
