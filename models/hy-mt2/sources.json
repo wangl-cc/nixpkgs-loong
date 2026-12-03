@@ -40,20 +40,6 @@
           "Hy-MT2-1.8B-Q6_K.gguf": "sha256-2Y/mBN7B8o9Y+A19Vg9xd+WE07jlg1hiaHZg5f+Xy0A=",
           "Hy-MT2-1.8B-Q8_0.gguf": "sha256-XD/gsUCKXOsBQxhO8kexG1ecUl9LArBg5shRu3b+8aQ="
         }
-      },
-      {
-        "repo": "tencent/Hy-MT2-1.8B-1.25Bit-GGUF",
-        "rev": "3f2fe202e781633b8c0210a88e6961719e76213e",
-        "files": {
-          "Hy-MT2-1.8B-1.25Bit.gguf": "sha256-zEl/6PAztSs7iwCnZp6WYUNUMvnUzUP37SRADAFQepM="
-        }
-      },
-      {
-        "repo": "tencent/Hy-MT2-1.8B-2Bit-GGUF",
-        "rev": "10cc66c60cb75a65f7aae63990db318fdcad9ca0",
-        "files": {
-          "Hy-MT2-1.8B-2Bit.gguf": "sha256-3MM7uumyjZI8jHamT2FXhAhB0m+HdPPf13DV+r7rHNc="
-        }
       }
     ]
   },

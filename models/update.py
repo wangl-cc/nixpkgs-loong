@@ -59,13 +59,10 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         for size in ["1.8B", "7B", "30B-A3B"]:
             base = f"tencent/{upstream}-{size}"
-            gguf = [base + "-GGUF"]
-            if family == "hy-mt2" and size == "1.8B":
-                gguf += [base + "-1.25Bit-GGUF", base + "-2Bit-GGUF"]
-            original, fp8, *quants = pool.map(pin, [base, base + "-FP8", *gguf])
+            original, fp8, gguf = pool.map(pin, [base, base + "-FP8", base + "-GGUF"])
             sources[size.lower()] = {
                 "safetensors": {"original": original, "fp8": fp8},
-                "gguf": quants,
+                "gguf": [gguf],
             }
     output = Path(__file__).parent / family / "sources.json"
     output.write_text(json.dumps(sources, indent=2) + "\n")
