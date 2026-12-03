@@ -1,0 +1,45 @@
+{
+  lib,
+  fetchurl,
+  linkFarm,
+}:
+let
+  fetchFile =
+    source: name: hash:
+    fetchurl {
+      inherit name hash;
+      url = "https://huggingface.co/${source.repo}/resolve/${source.rev}/${name}";
+    };
+
+  # Keep each GGUF as a file so it can be passed straight to llama-server -m.
+  ggufFiles =
+    source:
+    lib.mapAttrs' (
+      name: hash:
+      let
+        quant = lib.toLower (lib.last (lib.splitString "-" (lib.removeSuffix ".gguf" name)));
+      in
+      lib.nameValuePair quant (fetchFile source name hash)
+    ) source.files;
+
+  # Transformers/vLLM read the tokenizer, config, index and shards from one directory.
+  checkpoint =
+    source:
+    linkFarm (lib.last (lib.splitString "/" source.repo) + "-" + builtins.substring 0 8 source.rev) (
+      lib.mapAttrsToList (name: hash: {
+        inherit name;
+        path = fetchFile source name hash;
+      }) source.files
+    );
+
+  family =
+    manifest:
+    lib.mapAttrs (_: size: {
+      gguf = lib.foldl' (variants: source: variants // ggufFiles source) { } size.gguf;
+      safetensors = lib.mapAttrs (_: checkpoint) size.safetensors;
+    }) (builtins.fromJSON (builtins.readFile manifest));
+in
+{
+  hyMt2 = family ./hy-mt2/sources.json;
+  hyMt3 = family ./hy-mt3/sources.json;
+}

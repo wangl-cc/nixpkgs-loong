@@ -1,0 +1,157 @@
+{
+  "1.8b": {
+    "safetensors": {
+      "original": {
+        "repo": "tencent/Hy-MT3-1.8B",
+        "rev": "3e6f986e50bc409f31168973183bf653b236174d",
+        "files": {
+          "LICENSE.txt": "sha256-l0tiQk1WJ1Zyg6SAgYEpPj6lOJTOp+dTQdjp9fG4dMw=",
+          "chat_template.jinja": "sha256-t0kewOnIad/OIPIXZ1gJm/JI2XndBVMO3pneshaYrO4=",
+          "config.json": "sha256-R4raSyrXZzxV+3bB+iUBonUb9V1UXDKAcnXjGYQo8PY=",
+          "generation_config.json": "sha256-cm9jU8qIYoJ1wT7KtufzN8hXOpqnB3bq4LvT7taIgDU=",
+          "model.safetensors": "sha256-YPnu7TAsiHYG9P7p6WoxE7dREjpRMmUf3P058qgr+fY=",
+          "special_tokens_map.json": "sha256-u59ZmQA02uMmWBucYkcVI5dUF4afeKJEt64s6Muwhes=",
+          "tokenizer.json": "sha256-tHW77xsLL9V9y4ZTMrVGR1vR7eLes7uRuv0MBHqKUwo=",
+          "tokenizer_config.json": "sha256-U72FgbYBqO6crv65iCB95Qs/wLczKVvfWtaN7EzAsHw="
+        }
+      },
+      "fp8": {
+        "repo": "tencent/Hy-MT3-1.8B-FP8",
+        "rev": "dbb191678ccb915dffcb1405d25429706ebe2895",
+        "files": {
+          "LICENSE.txt": "sha256-l0tiQk1WJ1Zyg6SAgYEpPj6lOJTOp+dTQdjp9fG4dMw=",
+          "chat_template.jinja": "sha256-t0kewOnIad/OIPIXZ1gJm/JI2XndBVMO3pneshaYrO4=",
+          "config.json": "sha256-uth0x/LrNPRKvU7bfzSy8lT7jrimiu0WrzxNpWHiVmA=",
+          "generation_config.json": "sha256-Dihmfxy0x7iAuSI7LYeXj4jnnteuA33hAh+CbBjU7W8=",
+          "hf_quant_config.json": "sha256-U+4A4NiG5dT/i2eqwKepYZfsrWF3TATDJjxtad1Zbnw=",
+          "model.safetensors": "sha256-SRdieJ9qw5oUXQWidHKPwC028+VI526BfMoxp5uk5tk=",
+          "special_tokens_map.json": "sha256-u59ZmQA02uMmWBucYkcVI5dUF4afeKJEt64s6Muwhes=",
+          "tokenizer.json": "sha256-PE+5oYSLk1kh76nF/Cyo6Jul2zb7r2AYk4guVUba5VE=",
+          "tokenizer_config.json": "sha256-U72FgbYBqO6crv65iCB95Qs/wLczKVvfWtaN7EzAsHw="
+        }
+      }
+    },
+    "gguf": [
+      {
+        "repo": "tencent/Hy-MT3-1.8B-GGUF",
+        "rev": "02969629feae5b30a9c084179517a5de188f8862",
+        "files": {
+          "Hy-MT3-1.8B-Q4_K_M.gguf": "sha256-uublkRA2VP9D7w3n0Ukvbm3x+VVQX2uyzFLob8OZqUI=",
+          "Hy-MT3-1.8B-Q8_0.gguf": "sha256-A+JGmRpX0x/gGsIDMx4DLqvTJ//QCY5XBBG4EfYRmvg="
+        }
+      }
+    ]
+  },
+  "7b": {
+    "safetensors": {
+      "original": {
+        "repo": "tencent/Hy-MT3-7B",
+        "rev": "769b1a2c00af445807aa1b623a43f21549b9feae",
+        "files": {
+          "LICENSE.txt": "sha256-l0tiQk1WJ1Zyg6SAgYEpPj6lOJTOp+dTQdjp9fG4dMw=",
+          "chat_template.jinja": "sha256-eIrBbF17/vwoZVkorVJMjzeKRMsk0k+xJdalhZsWdnc=",
+          "config.json": "sha256-/egxsgLV5DQpxDpCXZ09E56UU1AqLdhPZONi+g2smDo=",
+          "generation_config.json": "sha256-94btZzQkbK94VJNgRVyL1W9qja6JGo4nYjXttKAr70c=",
+          "model-00001-of-00004.safetensors": "sha256-MpcRtfZ25JnaWjNPgbdt+lsPQQU4PelEuAbAuNlgaq8=",
+          "model-00002-of-00004.safetensors": "sha256-LvwJ5hTjoOwcN7Rc6Qw7d6DQW0BLzmRwwmTJMSlc3xw=",
+          "model-00003-of-00004.safetensors": "sha256-BHtTNCxHSNNloaNOupBAEiMFLnhs7fHvxAYwVtUvnqc=",
+          "model-00004-of-00004.safetensors": "sha256-nObeTLsJ+L34z1R/3zvlH63oFg406KA+2I61ClNeApI=",
+          "model.safetensors.index.json": "sha256-JhX5MJX3wXGTiRB1De8NZ8MtG9kvu+nfz+y5+qXjQ5I=",
+          "special_tokens_map.json": "sha256-xlcfLuZ8NvqT1/aI7m/UP1uEeE6JXz5qTrjCZXN5dY4=",
+          "tokenizer.json": "sha256-QYU4mmkoT90+v3N8YSC77uNsvtl2MVH6W6xZhqOeBdQ=",
+          "tokenizer_config.json": "sha256-H//bgJVJIik49KcyZF3ZhMfAspc9WSwtAeBUJSdDF9o="
+        }
+      },
+      "fp8": {
+        "repo": "tencent/Hy-MT3-7B-FP8",
+        "rev": "890a023b5ab94a5be510892d68ea2de81865fffd",
+        "files": {
+          "LICENSE.txt": "sha256-l0tiQk1WJ1Zyg6SAgYEpPj6lOJTOp+dTQdjp9fG4dMw=",
+          "chat_template.jinja": "sha256-eIrBbF17/vwoZVkorVJMjzeKRMsk0k+xJdalhZsWdnc=",
+          "config.json": "sha256-uYWfeOwhC0HR/Mnj2AUxzWu74GDXbkzADJy0nFuXOes=",
+          "generation_config.json": "sha256-Vs0JdMrnn0nsrsSgKTa8q+0qTI2LangL9KlMy/NEp4s=",
+          "hf_quant_config.json": "sha256-U+4A4NiG5dT/i2eqwKepYZfsrWF3TATDJjxtad1Zbnw=",
+          "model-00001-of-00002.safetensors": "sha256-EWoXbrIgRlN0YCHO1nhUzCBODnB/ZIeukFRbGaN07TQ=",
+          "model-00002-of-00002.safetensors": "sha256-Bx6j81UYMVaLcPGChO43WBOhfbwoWRGqKPFuyD0KHZA=",
+          "model.safetensors.index.json": "sha256-kZe8mJAQHtjGN4QFY8PaZsW9nZCmuKUuPxxgSDlxZjI=",
+          "special_tokens_map.json": "sha256-xlcfLuZ8NvqT1/aI7m/UP1uEeE6JXz5qTrjCZXN5dY4=",
+          "tokenizer.json": "sha256-oHq/xGEZd/Ji0XiZENU+52ryhiDyha+AzEBRqNsJtQk=",
+          "tokenizer_config.json": "sha256-H//bgJVJIik49KcyZF3ZhMfAspc9WSwtAeBUJSdDF9o="
+        }
+      }
+    },
+    "gguf": [
+      {
+        "repo": "tencent/Hy-MT3-7B-GGUF",
+        "rev": "4447cb3fa166b0a9b7219fe942a7fa979ac46423",
+        "files": {
+          "Hy-MT3-7B-IQ2.gguf": "sha256-eKGuopMB16q5F86f4p7SLzdxPqTCphvQRZ0weTCXflA=",
+          "Hy-MT3-7B-Q4_K_M.gguf": "sha256-4IpQmJGMZhXhqE++cUY3I3v9yDLhd2G93ku2WHjrF8k=",
+          "Hy-MT3-7B-Q8_0.gguf": "sha256-8RbvczyAJjA3UYO6X2yPklBvLTVO1wj1srnvt89iGEk="
+        }
+      }
+    ]
+  },
+  "30b-a3b": {
+    "safetensors": {
+      "original": {
+        "repo": "tencent/Hy-MT3-30B-A3B",
+        "rev": "e49cfa2853de9219845c81d3e96cb1010cacf133",
+        "files": {
+          "LICENSE.txt": "sha256-l0tiQk1WJ1Zyg6SAgYEpPj6lOJTOp+dTQdjp9fG4dMw=",
+          "chat_template.jinja": "sha256-U+EaZ8qkDpGN5JMNg2gpAklz2jmzV87E9L9aotqWcX8=",
+          "config.json": "sha256-EhLhw9fgFQhdWLFAYBMOlm6U8UMhj/yu32YNh2m1Gq4=",
+          "model-00001-of-00013.safetensors": "sha256-ubwCX63E9yF926zA/5LYFSj9Jb13kXwnoo9QgvcDYqw=",
+          "model-00002-of-00013.safetensors": "sha256-2KUMsfZzUX4g1kL7fALW9so1ft5vJ8CG1l7NZpLQmrU=",
+          "model-00003-of-00013.safetensors": "sha256-N9yZlO3+JPLJCEhZDiSH9ZQHTPOy31wQYHd5ZNCb/9Q=",
+          "model-00004-of-00013.safetensors": "sha256-EIHlKMs2d0qniOEqVxSf/qtjKWcOHiSvZFj7PmNpz48=",
+          "model-00005-of-00013.safetensors": "sha256-6pt2I2kq2u8TTLwRmeq5mX4g1pUZwBbWayWqXtr+6T8=",
+          "model-00006-of-00013.safetensors": "sha256-jRHVOCFLur4m2lTuTa/C0mgbjxhly51Dr36yLyEy+ng=",
+          "model-00007-of-00013.safetensors": "sha256-dAUD2wAaowMnd2MSGHP9ty2pg6iuCHWDY05FlKNR83w=",
+          "model-00008-of-00013.safetensors": "sha256-nBCyvWrN3SOiUTGj2GV/Ox+DuI+Lvh46IoZslonea00=",
+          "model-00009-of-00013.safetensors": "sha256-MOEIV7msIVEVL+QWnfnAV9p1foVtJFUgrIljx1q37HQ=",
+          "model-00010-of-00013.safetensors": "sha256-O+NXUKxZFq1KvcADpy8Ncr0ZzFBNW/savObM6DZn9Nc=",
+          "model-00011-of-00013.safetensors": "sha256-+vVXH4mT+4By7f4xE9LiOUyqgOtCqRlXWut+cvuzaKg=",
+          "model-00012-of-00013.safetensors": "sha256-ye1+JmhchPQEDEQWWbnxmgd57CTXIe1wgXMegmd/Ol4=",
+          "model-00013-of-00013.safetensors": "sha256-NW+oSxlM3yWmUwbrEYQnYJ6tatiU02JLFUyORCyHRaI=",
+          "model.safetensors.index.json": "sha256-szE3E8N4jcTVL1FeqN5eY+WwXTABiDwVLk46GP47cMQ=",
+          "special_tokens_map.json": "sha256-aHeRqa3jUGnW/91h6xhjg5uvHlziNdXUj/YbQNy3Lxo=",
+          "tokenizer.json": "sha256-rZbvn2QbebtjgHvqh87PHdBTQyW0Y9rUTMy7PQxXHbc=",
+          "tokenizer_config.json": "sha256-O1rcafYX9JmeY2pT8AJKre0Z0LGDDSyLSsQ7evBE/X8="
+        }
+      },
+      "fp8": {
+        "repo": "tencent/Hy-MT3-30B-A3B-FP8",
+        "rev": "2f9b56b50b9e0697853a625db6766219493fb96d",
+        "files": {
+          "LICENSE.txt": "sha256-l0tiQk1WJ1Zyg6SAgYEpPj6lOJTOp+dTQdjp9fG4dMw=",
+          "chat_template.jinja": "sha256-U+EaZ8qkDpGN5JMNg2gpAklz2jmzV87E9L9aotqWcX8=",
+          "config.json": "sha256-tqb8jAz+QDfXNn5+BPT25VuRNibF8JSNxMSTwipG1zA=",
+          "kv_cache_scales.safetensors": "sha256-KR9otdLlPiuSrNktkq4mV7vX/+1kD9puNz/XLVr98Rc=",
+          "model-00001-of-00007.safetensors": "sha256-2pl++wdH5siTfNVh72nn4kcX1LLaCUv8gqQusl3HJA4=",
+          "model-00002-of-00007.safetensors": "sha256-D0lNrPcFq/LtT0sTqUo85C3bNEdkLcNL/6bW80B2h60=",
+          "model-00003-of-00007.safetensors": "sha256-L43av9tZz7JhCjrHWugvnfrM5cEE9idt3/twK81Au5Q=",
+          "model-00004-of-00007.safetensors": "sha256-cnRGIBUesr1NTysy3opplhpXkfSWAcs0QZDFDlrYobA=",
+          "model-00005-of-00007.safetensors": "sha256-dFmrPWpHF1yJL0tDHsXpYrA796z42Iv+4Vbxbpu0YPc=",
+          "model-00006-of-00007.safetensors": "sha256-GT8+aiVDqzJNYgABFeJxDHxqPh/IYfOVeb3NKSFDaaA=",
+          "model-00007-of-00007.safetensors": "sha256-L2Dw52dQYewXDIPwsBwe70ZiAIaClfBcGPfToKkQ2Pk=",
+          "model.safetensors.index.json": "sha256-xSdhHJVUn9mWRRUurfecPcmJxjM/khD3CzO6mEgNmWs=",
+          "special_tokens_map.json": "sha256-aHeRqa3jUGnW/91h6xhjg5uvHlziNdXUj/YbQNy3Lxo=",
+          "tokenizer.json": "sha256-rZbvn2QbebtjgHvqh87PHdBTQyW0Y9rUTMy7PQxXHbc=",
+          "tokenizer_config.json": "sha256-O1rcafYX9JmeY2pT8AJKre0Z0LGDDSyLSsQ7evBE/X8="
+        }
+      }
+    },
+    "gguf": [
+      {
+        "repo": "tencent/Hy-MT3-30B-A3B-GGUF",
+        "rev": "f42e8581c94e4d1b2259d6171fa199a7fae56edd",
+        "files": {
+          "Hy-MT3-30B-A3B-IQ2.gguf": "sha256-pFZxyFoxv9Qr7RwCDlRoq09RN0UaMvwGVNZu01apKBc=",
+          "Hy-MT3-30B-A3B-Q4_K_M.gguf": "sha256-bjAa8ObTdP8WlT3WFmXFPimT7wtDni1e4o8bb2Vwv+o=",
+          "Hy-MT3-30B-A3B-Q8_0.gguf": "sha256-xCVLgk+3B/LSU97aT4bTkMPMkkfw6YrD7QHxApjCjSU="
+        }
+      }
+    ]
+  }
+}
