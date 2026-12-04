@@ -56,4 +56,4 @@ nix build '.#models.x86_64-linux.hy-mt3."7b".safetensors.fp8'
 
 The overlay exposes the same families as `pkgs.hy-mt2` and `pkgs.hy-mt3`. Use `safetensors` for the checkpoint as published and `safetensors.fp8` for its FP8 variant. List available GGUF variants for a size with `nix eval --json '.#models.aarch64-darwin.hy-mt3."7b".gguf' --apply builtins.attrNames`.
 
-Each family has a pinned manifest in `models/`. Refresh one with `python3 models/update.py hy-mt3` and review its revision and hash changes.
+Each `models/<family>/sources.json` pins the Hugging Face revision and SHA-256 hashes for the selected files. Change the manifest when adopting a new model, quantization, or upstream revision.
