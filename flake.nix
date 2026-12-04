@@ -1,5 +1,5 @@
 {
-  description = "Personal Nix packages maintained by wangl-cc";
+  description = "Personal Nix packages and Hy-MT3 model weights maintained by wangl-cc";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 

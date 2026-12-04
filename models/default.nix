@@ -42,6 +42,5 @@ let
     }) (builtins.fromJSON (builtins.readFile manifest));
 in
 {
-  hy-mt2 = family ./hy-mt2/sources.json;
   hy-mt3 = family ./hy-mt3/sources.json;
 }
