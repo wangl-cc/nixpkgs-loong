@@ -5,10 +5,11 @@
 }:
 let
   fetchFile =
-    source: name: hash:
+    source: path: hash:
     fetchurl {
-      inherit name hash;
-      url = "https://huggingface.co/${source.repo}/resolve/${source.rev}/${name}";
+      name = builtins.replaceStrings [ "/" ] [ "-" ] path;
+      inherit hash;
+      url = "https://huggingface.co/${source.repo}/resolve/${source.rev}/${path}";
     };
 
   # Keep each GGUF as a file so it can be passed straight to llama-server -m.
@@ -34,12 +35,15 @@ let
 
   family =
     manifest:
-    lib.mapAttrs (_: size: {
-      gguf = lib.foldl' (variants: source: variants // ggufFiles source) { } size.gguf;
-      safetensors = checkpoint size.safetensors.original // {
-        fp8 = checkpoint size.safetensors.fp8;
-      };
-    }) (builtins.fromJSON (builtins.readFile manifest));
+    lib.mapAttrs (
+      _: size:
+      lib.optionalAttrs (size ? gguf) {
+        gguf = lib.foldl' (variants: source: variants // ggufFiles source) { } size.gguf;
+      }
+      // lib.optionalAttrs (size ? safetensors) {
+        safetensors = lib.mapAttrs (_: checkpoint) size.safetensors;
+      }
+    ) (builtins.fromJSON (builtins.readFile manifest));
 
   manifestDir = ./manifest;
   manifests = lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".json" name) (
