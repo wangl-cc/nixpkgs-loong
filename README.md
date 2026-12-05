@@ -1,45 +1,40 @@
 # nixpkgs-loong
 
-Nix packages for tools and forks maintained by wangl-cc.
+Personal Nix packages and model weights maintained by wangl-cc.
 
-## Run rgbctl
+## Run a package
 
-[rgbctl](https://github.com/wangl-cc/rgbctl) controls supported ENE DDR5 LEDs.
-On `x86_64-linux`, this command prints help without accessing the hardware.
+Run any package directly:
 
 ```sh
-nix run github:wangl-cc/nixpkgs-loong#rgbctl -- --help
+nix run github:wangl-cc/nixpkgs-loong#<package>
 ```
 
-## Use the overlay
+## Use as a flake input
 
-Add the collection to your flake inputs.
+Add the flake to your inputs:
 
 ```nix
 inputs.loong-pkgs.url = "github:wangl-cc/nixpkgs-loong";
 inputs.loong-pkgs.inputs.nixpkgs.follows = "nixpkgs";
 ```
 
-With `loong-pkgs` in scope from your flake outputs, add this NixOS module.
+### Overlay
+
+Enable the overlay in your NixOS or nix-darwin configuration to expose packages as `pkgs.<name>` and model weights under `pkgs.models.<family>`:
 
 ```nix
-{ pkgs, ... }:
 {
   nixpkgs.overlays = [ loong-pkgs.overlays.default ];
-  environment.systemPackages = [ pkgs.rgbctl ];
 }
 ```
 
-## Set DRAM lighting at boot
+### NixOS modules
 
-Import the module from the same flake input to use the packaged systemd service.
+Import any exported module from `loong-pkgs.nixosModules.<name>`:
 
 ```nix
 {
-  imports = [ loong-pkgs.nixosModules.rgbctl ];
-  services.rgbctl.dram.bootState = "off";
+  imports = [ loong-pkgs.nixosModules.<name> ];
 }
 ```
-
-Choose `"off"` or `"rainbow"` to apply that state at boot on supported hardware.
-The default (`null`) leaves the lights untouched.
