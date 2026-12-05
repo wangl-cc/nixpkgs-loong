@@ -18,15 +18,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: cachix/install-nix-action@v32
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
-
       - name: Evaluate all flake outputs
         run: nix flake check --no-build --all-systems
-
       - name: Run x86_64-linux flake checks
         run: nix flake check
