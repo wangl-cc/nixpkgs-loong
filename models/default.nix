@@ -40,7 +40,12 @@ let
         fp8 = checkpoint size.safetensors.fp8;
       };
     }) (builtins.fromJSON (builtins.readFile manifest));
+
+  manifestDir = ./manifest;
+  manifests = lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".json" name) (
+    builtins.readDir manifestDir
+  );
 in
-{
-  hy-mt3 = family ./hy-mt3/sources.json;
-}
+lib.mapAttrs' (
+  name: _: lib.nameValuePair (lib.removeSuffix ".json" name) (family (manifestDir + "/${name}"))
+) manifests
