@@ -1,6 +1,13 @@
 {
   description = "Personal Nix packages and model weights maintained by wangl-cc";
 
+  nixConfig = {
+    extra-substituters = [ "https://nixpkgs-loong.cachix.org" ];
+    extra-trusted-public-keys = [
+      "nixpkgs-loong.cachix.org-1:MT9H5Ob3ofBfmztR+2JJ1V5kDYUmzsh0Bvhjoi+dvQo="
+    ];
+  };
+
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
   outputs =

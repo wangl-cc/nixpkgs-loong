@@ -36,6 +36,12 @@ nix flake show --all-systems
 
 On the current system, `nix flake check` also runs the lightweight `models` check directly.
 
+## CI and binary cache
+
+- `.github/workflows/ci.yml` runs `nix flake check --no-build --all-systems` and builds `.#checks.x86_64-linux.models` on `ubuntu-latest` (`check` job), then with `needs: check` builds `packages.<system>.*` on `ubuntu-latest` (`x86_64-linux`) and `macos-latest` (`aarch64-darwin`) in the `build` matrix job, skipping `models/` weights. On non-PR runs (`main` pushes or `workflow_dispatch`), it explicitly pushes built package outputs to `nixpkgs-loong.cachix.org` via `cachix push` using `CACHIX_AUTH_TOKEN` (with `cachix-action` set to `skipPush: true` for pull-only setup).
+- `.github/workflows/update-flake-lock.yml` runs `nix flake update` weekly (`cron: "0 3 * * 1"`) or on manual dispatch, opens or updates a PR from `chore/update-flake-lock`, and enables auto-merge (`--squash`). It requires `AUTO_UPDATE_TOKEN` (a fine-grained PAT on this repository with `Contents: Read & write` and `Pull requests: Read & write`) so created PRs trigger `ci.yml` and merges trigger cache pushes.
+- Repository settings required on GitHub: enable **Allow auto-merge** under **Settings → General**, and require the `check`, `build (ubuntu-latest, x86_64-linux)`, and `build (macos-latest, aarch64-darwin)` status checks on `main`.
+
 ## Commit messages
 
 Use nixpkgs-style `<component>: <summary>` subjects rather than Conventional Commits (`feat:`, `refactor:`, `chore:`), naming the package, model family, or area being changed (for example, `rgbctl: 0.2.0 -> 0.3.0`, `hy-mt3: add q6_k quant`, `flake: auto-discover packages`, `models: support optional formats`, `docs: split maintainer guide out of README`).

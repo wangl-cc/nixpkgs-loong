@@ -1,0 +1,70 @@
+name: Update flake.lock
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify AUTO_UPDATE_TOKEN
+        env:
+          AUTO_UPDATE_TOKEN: ${{ secrets.AUTO_UPDATE_TOKEN }}
+        run: |
+          if [ -z "${AUTO_UPDATE_TOKEN:-}" ]; then
+            echo "::error::AUTO_UPDATE_TOKEN secret is required to open PRs that trigger CI and auto-merge." >&2
+            exit 1
+          fi
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.AUTO_UPDATE_TOKEN }}
+          ref: main
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Update flake.lock
+        run: nix flake update
+      - name: Open pull request and enable auto-merge
+        env:
+          GH_TOKEN: ${{ secrets.AUTO_UPDATE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet flake.lock; then
+            echo "flake.lock is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B chore/update-flake-lock
+          git add flake.lock
+          git commit -m "flake: update nixpkgs"
+          git push --force origin chore/update-flake-lock
+
+          pr_number="$(gh pr list --head chore/update-flake-lock --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$pr_number" ]; then
+            pr_url="$(gh pr create \
+              --base main \
+              --head chore/update-flake-lock \
+              --title "flake: update nixpkgs" \
+              --body "Automated weekly \`nix flake update\` for \`nixpkgs\`.")"
+            gh pr merge --auto --squash --delete-branch "$pr_url"
+          else
+            has_auto_merge="$(gh pr view "$pr_number" --json autoMergeRequest --jq '.autoMergeRequest != null')"
+            if [ "$has_auto_merge" != "true" ]; then
+              gh pr merge --auto --squash --delete-branch "$pr_number"
+            fi
+          fi

@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Evaluate all flake outputs
+        run: nix flake check --no-build --all-systems
+      - name: Run x86_64-linux models check
+        run: nix build --no-link .#checks.x86_64-linux.models
+
+  build:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            system: x86_64-linux
+          - os: macos-latest
+            system: aarch64-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Set up Cachix
+        uses: cachix/cachix-action@v18
+        with:
+          name: nixpkgs-loong
+          skipPush: true
+      - name: Build packages
+        env:
+          CACHIX_AUTH_TOKEN: ${{ github.event_name != 'pull_request' && secrets.CACHIX_AUTH_TOKEN || '' }}
+        run: |
+          set -euo pipefail
+          targets=()
+          while IFS= read -r pkg || [ -n "$pkg" ]; do
+            [ -n "$pkg" ] && targets+=(".#packages.${{ matrix.system }}.${pkg}")
+          done < <(nix eval --raw ".#packages.${{ matrix.system }}" --apply 'pkgs: builtins.concatStringsSep "\n" (builtins.attrNames pkgs)')
+          if [ "${#targets[@]}" -eq 0 ]; then
+            echo "No packages to build for ${{ matrix.system }}."
+            exit 0
+          fi
+          out_paths="$(nix build -L --no-link --print-out-paths "${targets[@]}")"
+          if [ "${GITHUB_EVENT_NAME}" != "pull_request" ]; then
+            if [ -z "${CACHIX_AUTH_TOKEN:-}" ]; then
+              echo "::error::CACHIX_AUTH_TOKEN secret is required to push built packages to Cachix." >&2
+              exit 1
+            fi
+            printf '%s\n' "$out_paths" | cachix push nixpkgs-loong
+          fi
